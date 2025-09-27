@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Light On/Off Toggle</title>
+	<style>
+		body {
+			text-align: center;
+			margin-top: 50px;
+			min-height: 100vh;
+			background: linear-gradient(135deg, #232526 0%, #414345 100%);
+			color: #fff;
+			font-family: 'Segoe UI', Arial, sans-serif;
+		}
+		h2 {
+			font-size: 2.5rem;
+			letter-spacing: 2px;
+			margin-bottom: 30px;
+			text-shadow: 0 2px 8px #000a;
+		}
+		.bulb-container {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			margin-bottom: 30px;
+		}
+		#lightBulb {
+			width: 220px;
+			height: auto;
+			margin-bottom: 20px;
+			box-shadow: 0 0 40px 0px #ffd70000;
+			border-radius: 50%;
+			background: #222;
+			transition: box-shadow 0.4s cubic-bezier(.4,2,.6,1), filter 0.4s;
+		}
+		#lightBulb.on {
+			box-shadow: 0 0 80px 20px #ffe066, 0 0 200px 60px #fff70044;
+			filter: brightness(1.2) drop-shadow(0 0 30px #fff700cc);
+		}
+		button {
+			margin: 0 15px;
+			padding: 12px 32px;
+			font-size: 1.1rem;
+			font-weight: 600;
+			border: none;
+			border-radius: 30px;
+			background: linear-gradient(90deg, #ffe066 0%, #ffd700 100%);
+			color: #333;
+			box-shadow: 0 2px 8px #0004;
+			cursor: pointer;
+			transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+		}
+		button:hover {
+			background: linear-gradient(90deg, #fff700 0%, #ffe066 100%);
+			transform: translateY(-3px) scale(1.05);
+			box-shadow: 0 6px 24px #ffd70088;
+		}
+		@media (max-width: 600px) {
+			#lightBulb { width: 140px; }
+			h2 { font-size: 1.5rem; }
+			button { padding: 10px 18px; font-size: 1rem; }
+		}
+	</style>
+</head>
+<body>
+	<h2>Light Bulb Toggle</h2>
+	<div class="bulb-container">
+		<img id="lightBulb" src="img2.jpg" alt="Light Bulb">
+	</div>
+	<button onclick="turnOn()">Light On</button>
+	<button onclick="turnOff()">Light Off</button>
+
+	<script>
+		function turnOn() {
+			const bulb = document.getElementById('lightBulb');
+			bulb.src = 'img.jpg';
+			bulb.classList.add('on');
+		}
+		function turnOff() {
+			const bulb = document.getElementById('lightBulb');
+			bulb.src = 'img2.jpg';
+			bulb.classList.remove('on');
+		}
+	</script>
+</body>
+</html>
